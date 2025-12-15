@@ -1,0 +1,107 @@
+[gd_scene load_steps=8 format=3 uid="uid://d0u26j6l1ilye"]
+
+[ext_resource type="Script" path="res://Card.gd" id="1_dnlbu"]
+[ext_resource type="Texture2D" uid="uid://cxoroaocvtf4p" path="res://icon.svg" id="2_q0hyv"]
+[ext_resource type="FontFile" uid="uid://d4axlkwul11su" path="res://brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="2_q2i0v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rk2yt"]
+bg_color = Color(0.270147, 0.381244, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_cqs6t"]
+font_size = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_mq4sp"]
+font = ExtResource("2_q2i0v")
+font_size = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_kjnen"]
+font_size = 4
+
+[node name="CardBase" type="Control"]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 60.0
+offset_bottom = 80.0
+script = ExtResource("1_dnlbu")
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ManaDisplay" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -10.0
+offset_top = -1.0
+offset_right = 4.0
+offset_bottom = 11.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_rk2yt")
+
+[node name="CostLabel" type="Label" parent="ManaDisplay"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.515
+anchor_right = 0.5
+anchor_bottom = 0.515
+offset_left = -2.0
+offset_top = -6.18
+offset_right = 4.0
+offset_bottom = 5.82
+grow_horizontal = 2
+grow_vertical = 2
+text = "1
+"
+label_settings = SubResource("LabelSettings_cqs6t")
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NameLabel" type="Label" parent="Content"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+label_settings = SubResource("LabelSettings_mq4sp")
+horizontal_alignment = 1
+
+[node name="CardArt" type="TextureRect" parent="Content"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_q0hyv")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="DescLabel" type="Label" parent="Content"]
+layout_mode = 2
+size_flags_vertical = 1
+label_settings = SubResource("LabelSettings_kjnen")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="ClickButton" type="Button" parent="."]
+modulate = Color(0.666667, 0.666667, 0.666667, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
